@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Os Perturbados - Moto Clube</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <img src="images/logo_osperturbardos.jpg" alt="Os Perturbados">
+        <span>OS PERTURBADOS</span>
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" onclick="closeMenu()">Início</a></li>
+        <li><a href="#album" onclick="closeMenu()">Álbum</a></li>
+        <li><a href="#eventos" onclick="closeMenu()">Eventos</a></li>
+        <li><a href="#" id="admin-nav-btn" class="admin-link" onclick="openAdminLogin(event)">ADM</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <div class="hero-particles" id="hero-particles"></div>
+    <div class="hero-content">
+      <div class="hero-logo-wrapper">
+        <img src="images/logo_osperturbardos.jpg" alt="Os Perturbados" class="hero-logo">
+        <div class="hero-logo-ring"></div>
+      </div>
+      <h1 class="hero-title">OS PERTURBADOS</h1>
+      <p class="hero-subtitle">Moto Clube</p>
+      <div class="hero-divider">
+        <span></span>
+        <i>🏍️</i>
+        <span></span>
+      </div>
+      <p class="hero-tagline">Liberdade sobre duas rodas</p>
+      <div class="hero-actions">
+        <a href="#album" class="btn-hero btn-primary-hero">Ver Álbum</a>
+        <a href="#eventos" class="btn-hero btn-outline-hero">Próximos Eventos</a>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ===== ALBUM ===== -->
+  <section id="album" class="section album-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Álbum de Fotos</h2>
+        <div class="title-bar"></div>
+        <p class="section-subtitle">Compartilhe seus momentos com o clube — sem senha, um clique</p>
+      </div>
+
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="photo-input" accept="image/*" multiple>
+        <div class="upload-zone-inner">
+          <div class="upload-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+              <line x1="4" y1="22" x2="4" y2="15"/>
+              <path d="M12 8v8M9 11l3-3 3 3"/>
+            </svg>
+          </div>
+          <p class="upload-title">Publicar Minha Foto</p>
+          <p class="upload-sub">Clique ou arraste uma imagem aqui • Sem senha necessária</p>
+        </div>
+      </div>
+
+      <div class="photo-grid" id="photo-grid">
+        <!-- Fotos carregadas pelo JS -->
+      </div>
+
+      <div class="photo-empty hidden" id="photo-empty">
+        <p>Nenhuma foto ainda. Seja o primeiro a publicar!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EVENTOS ===== -->
+  <section id="eventos" class="section events-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Calendário de Eventos</h2>
+        <div class="title-bar"></div>
+        <p class="section-subtitle">Encontros, rolês e eventos do clube</p>
+      </div>
+
+      <div class="events-layout">
+
+        <!-- Calendário -->
+        <div class="calendar-card">
+          <div class="calendar-nav">
+            <button class="cal-btn" onclick="changeMonth(-1)" aria-label="Mês anterior">&#8249;</button>
+            <h3 id="cal-title"></h3>
+            <button class="cal-btn" onclick="changeMonth(1)" aria-label="Próximo mês">&#8250;</button>
+          </div>
+          <div class="cal-weekdays">
+            <span>Dom</span><span>Seg</span><span>Ter</span>
+            <span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+          </div>
+          <div class="cal-days" id="cal-days"></div>
+          <div class="cal-legend">
+            <span class="legend-dot event-dot"></span> Evento
+            <span class="legend-dot today-dot"></span> Hoje
+          </div>
+        </div>
+
+        <!-- Lista de eventos -->
+        <div class="events-list-card">
+          <h3 class="events-list-heading">Próximos Eventos</h3>
+          <div id="events-container">
+            <div class="events-empty">
+              <p>Nenhum evento agendado</p>
+              <small>O ADM pode adicionar eventos clicando em ADM no menu</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <img src="images/logo_osperturbardos.jpg" alt="Os Perturbados" class="footer-logo">
+      <h3 class="footer-name">OS PERTURBADOS</h3>
+      <p class="footer-sub">Moto Clube</p>
+      <div class="footer-divider"></div>
+      <p class="footer-copy">&copy; 2026 Os Perturbados · Todos os direitos reservados</p>
+    </div>
+  </footer>
+
+  <!-- ===== LIGHTBOX ===== -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-label="Visualizador de fotos">
+    <button class="lb-close" onclick="closeLightbox()" aria-label="Fechar">✕</button>
+    <button class="lb-nav lb-prev" onclick="lightboxNav(-1)" aria-label="Foto anterior">&#8249;</button>
+    <div class="lb-img-wrap" onclick="closeLightbox()">
+      <img id="lb-img" src="" alt="Foto" onclick="event.stopPropagation()">
+    </div>
+    <button class="lb-nav lb-next" onclick="lightboxNav(1)" aria-label="Próxima foto">&#8250;</button>
+    <div class="lb-counter" id="lb-counter"></div>
+  </div>
+
+  <!-- ===== MODAL: LOGIN ADM ===== -->
+  <div id="modal-login" class="modal hidden" role="dialog">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-login')">✕</button>
+      <div class="modal-icon">🔐</div>
+      <h3 class="modal-title">Acesso Administrativo</h3>
+      <div class="field-group">
+        <label for="admin-pwd">Senha do ADM</label>
+        <input type="password" id="admin-pwd" placeholder="Digite a senha" autocomplete="current-password">
+      </div>
+      <button class="btn-submit" onclick="loginAdmin()">Entrar</button>
+      <p class="form-error hidden" id="login-err">Senha incorreta. Tente novamente.</p>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: NOVO EVENTO ===== -->
+  <div id="modal-event" class="modal hidden" role="dialog">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-event')">✕</button>
+      <div class="modal-icon">📅</div>
+      <h3 class="modal-title">Novo Evento</h3>
+      <div class="field-group">
+        <label for="ev-title">Título do Evento *</label>
+        <input type="text" id="ev-title" placeholder="Ex: Rolê do Fim de Semana">
+      </div>
+      <div class="field-row">
+        <div class="field-group">
+          <label for="ev-date">Data *</label>
+          <input type="date" id="ev-date">
+        </div>
+        <div class="field-group">
+          <label for="ev-time">Horário *</label>
+          <input type="time" id="ev-time">
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="ev-location">Ponto de Encontro *</label>
+        <input type="text" id="ev-location" placeholder="Ex: Praça Central, em frente ao Banco do Brasil">
+      </div>
+      <div class="field-group">
+        <label for="ev-maps">Link Google Maps (opcional)</label>
+        <input type="url" id="ev-maps" placeholder="https://maps.google.com/...">
+      </div>
+      <div class="field-group">
+        <label for="ev-desc">Observações</label>
+        <textarea id="ev-desc" placeholder="Detalhes adicionais, regras, rotas..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="saveEvent()">Salvar Evento</button>
+    </div>
+  </div>
+
+  <!-- ===== MODAL: DETALHES DO EVENTO ===== -->
+  <div id="modal-event-details" class="modal hidden" role="dialog">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-event-details')">✕</button>
+      <div id="event-detail-body"></div>
+      <div id="admin-delete-wrap" class="hidden">
+        <button class="btn-danger" onclick="deleteCurrentEvent()">Remover Evento</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== BOTÃO FLUTUANTE ADM ===== -->
+  <button id="fab-add-event" class="fab hidden" onclick="openAddEventModal()" title="Adicionar Evento">
+    <span>+</span> Evento
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
